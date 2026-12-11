@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEP — Creación de línea de transporte</title>
+  <link rel="icon" href="logo-tep-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/primeicons@7.0.0/primeicons.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="tep-app.css">
+  <link rel="stylesheet" href="tep-topbar.css">
+  <link rel="stylesheet" href="tep-sidebar.css">
+  <link rel="stylesheet" href="tep-eventos.css">
+</head>
+<body>
+
+<div class="tep-shell">
+
+  <header class="tep-topbar">
+    <div class="tep-topbar__bar">
+      <span class="tep-topbar__menu" aria-hidden="true">
+        <img src="hamburger-color.svg" alt="" class="tep-topbar__menu-icon">
+      </span>
+      <span class="tep-topbar__app" aria-hidden="true">
+        <img src="logo-tep-icon.svg" alt="" class="tep-topbar__app-icon">
+      </span>
+      <div class="tep-topbar__brand">
+        <span class="tep-topbar__brand-title">Transportation</span>
+        <span class="tep-topbar__brand-sub">Efficiency and Productivity</span>
+      </div>
+      <div class="tep-topbar__spacer"></div>
+      <span class="tep-topbar__search" aria-hidden="true">
+        <span class="tep-topbar__search-text">Búsqueda en TEP</span>
+        <img src="icon-search.svg" alt="" class="tep-topbar__search-icon">
+      </span>
+      <span class="tep-topbar__cedis" aria-hidden="true">
+        <span class="tep-topbar__cedis-text">CD01</span>
+        <i class="pi pi-chevron-down" aria-hidden="true"></i>
+      </span>
+      <div class="tep-topbar__actions" aria-hidden="true">
+        <span class="tep-topbar__action-btn">
+          <img src="icon-bell-inner.svg" alt="" class="tep-topbar__bell-shape">
+          <span class="tep-topbar__badge">
+            <img src="badge-outer.svg" alt="" class="tep-topbar__badge-outer">
+            <img src="badge-inner.svg" alt="" class="tep-topbar__badge-inner">
+          </span>
+        </span>
+        <span class="tep-topbar__action-btn">
+          <img src="icon-settings-inner.svg" alt="" class="tep-topbar__settings-inner">
+        </span>
+        <img src="icon-user.svg" alt="" class="tep-topbar__avatar">
+      </div>
+    </div>
+  </header>
+
+  <div class="tep-body">
+    <nav class="tep-sidebar" id="tep-sidebar" aria-label="Navegación principal">
+      <div class="tep-sidebar__nav">
+        <span class="tep-sidebar__item" data-tooltip="Inicio">
+          <img src="icon-inicio.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Inicio</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Configuración">
+          <img src="icon-configuracion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Configuración</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Documentos">
+          <img src="icon-gestor-documental.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Documentos</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Seguridad">
+          <img src="icon-seguridad.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Seguridad</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Solicitudes">
+          <img src="icon-solicitudes.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Solicitudes</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Embarques">
+          <img src="icon-embarques.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Embarques</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Evidencias">
+          <img src="icon-evidencias.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Evidencias</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Facturación">
+          <img src="icon-facturacion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Facturación</span>
+        </span>
+        <span class="tep-sidebar__item tep-sidebar__item--active" aria-current="page" data-tooltip="Catálogos">
+          <img src="icon-catalogos.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Catálogos</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Reportes">
+          <img src="icon-reportes.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Reportes</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Planeación">
+          <img src="icon-planeacion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Planeación</span>
+        </span>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page">
+
+        <header class="ep-page-head">
+          <h1 class="ep-page-head__title">Creación de línea de transporte.</h1>
+          <div class="ep-page-head__divider" aria-hidden="true"></div>
+        </header>
+
+        <form id="linea-form" class="ep-form" novalidate>
+
+          <!-- 1. Datos Generales -->
+          <section class="ep-card" aria-labelledby="generales-title">
+            <div class="ep-card__header">
+              <h2 class="ep-card__title" id="generales-title">Datos Generales</h2>
+              <button class="ep-card__collapse" type="button" aria-expanded="true" aria-controls="generales-body" aria-label="Contraer sección">
+                <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 6 5.5 1 10 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ep-card__body" id="generales-body">
+              <div class="ep-grid">
+                <div class="ep-field">
+                  <label class="ep-field__label" for="nombre-transportista">Nombre del Transportista <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="nombre-transportista" name="nombreTransportista" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="nombre-corto">Nombre corto</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="nombre-corto" name="nombreCorto" autocomplete="off">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="identificador">Identificador <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="identificador" name="identificador" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="rfc">RFC <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="rfc" name="rfc" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+
+                <div class="ep-field">
+                  <label class="ep-field__label" for="direccion">Dirección <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="direccion" name="direccion" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="permiso-sct">Permiso SCT <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="permiso-sct" name="permisoSct" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="anio-creacion">Año de Creación</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="anio-creacion" name="anioCreacion" inputmode="numeric" maxlength="4" autocomplete="off">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="nss">NSS</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="nss" name="nss" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="ep-field">
+                  <label class="ep-field__label" for="tipo-linea">Tipo de línea</label>
+                  <div class="ep-field__control">
+                    <select id="tipo-linea" name="tipoLinea">
+                      <option value="">Seleccionar</option>
+                      <option value="propia">Propia</option>
+                      <option value="tercero">Tercero</option>
+                      <option value="paquetera">Paquetera</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="regimen-fiscal">Régimen Fiscal <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <select id="regimen-fiscal" name="regimenFiscal" aria-required="true">
+                      <option value="">Seleccionar</option>
+                      <option value="601">601 - General de Ley Personas Morales</option>
+                      <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
+                      <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
+                      <option value="612">612 - Personas Físicas con Actividades Empresariales y Profesionales</option>
+                      <option value="626">626 - Régimen Simplificado de Confianza</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ep-field ep-field--switch">
+                  <div class="ep-switch">
+                    <span class="ep-switch__track">
+                      <input type="checkbox" id="es-permisionario" name="esPermisionario">
+                      <span class="ep-switch__rail"></span>
+                      <span class="ep-switch__thumb"></span>
+                    </span>
+                    <label class="ep-switch__label" for="es-permisionario">Es Permisionario</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Datos de Contacto -->
+          <section class="ep-card" aria-labelledby="contacto-title">
+            <div class="ep-card__header">
+              <h2 class="ep-card__title" id="contacto-title">Datos de Contacto</h2>
+              <button class="ep-card__collapse" type="button" aria-expanded="true" aria-controls="contacto-body" aria-label="Contraer sección">
+                <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 6 5.5 1 10 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ep-card__body" id="contacto-body">
+              <div class="ep-grid">
+                <div class="ep-field">
+                  <label class="ep-field__label" for="persona-contacto">Persona de Contacto <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="text" id="persona-contacto" name="personaContacto" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="telefono-principal">Teléfono principal <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="tel" id="telefono-principal" name="telefonoPrincipal" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="extension">Extensión</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="extension" name="extension" autocomplete="off">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="correo">Correo <span class="req">*</span></label>
+                  <div class="ep-field__control">
+                    <input type="email" id="correo" name="correo" autocomplete="off" aria-required="true">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="celular">Celular</label>
+                  <div class="ep-field__control">
+                    <input type="tel" id="celular" name="celular" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Eventos de paquetería (NUEVA) -->
+          <section class="ep-card" aria-labelledby="eventos-title">
+            <div class="ep-card__header">
+              <h2 class="ep-card__title" id="eventos-title">Eventos de paquetería</h2>
+              <button
+                type="button"
+                class="ep-help"
+                id="eventos-help"
+                aria-label="Ayuda sobre estatus de paquetera"
+                aria-describedby="eventos-help-tip"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                <span class="ep-help__tip" id="eventos-help-tip" role="tooltip">
+                  El estatus debe ser escrito tal cual es proporcionado por la paquetera para que funcione el proceso automatizado
+                </span>
+              </button>
+              <button class="ep-card__collapse" type="button" aria-expanded="true" aria-controls="eventos-body" aria-label="Contraer sección">
+                <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 6 5.5 1 10 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ep-card__body" id="eventos-body">
+              <div class="ep-grid ep-grid--2" role="group" aria-label="Estatus de paquetera por evento TEP">
+                <div class="ep-field">
+                  <label class="ep-field__label" for="status-transito">Puesta en tránsito</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="status-transito" name="status.transito" maxlength="120" autocomplete="off" placeholder="Estatus paquetera">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="status-incidencia">Incidencia de viaje</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="status-incidencia" name="status.incidencia" maxlength="120" autocomplete="off" placeholder="Estatus paquetera">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="status-entrega">Entrega</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="status-entrega" name="status.entrega" maxlength="120" autocomplete="off" placeholder="Estatus paquetera">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="status-rechazo">Rechazo</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="status-rechazo" name="status.rechazo" maxlength="120" autocomplete="off" placeholder="Estatus paquetera">
+                  </div>
+                </div>
+                <div class="ep-field">
+                  <label class="ep-field__label" for="status-liberacion">Liberación</label>
+                  <div class="ep-field__control">
+                    <input type="text" id="status-liberacion" name="status.liberacion" maxlength="120" autocomplete="off" placeholder="Estatus paquetera">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Grupos de tendering -->
+          <section class="ep-card" aria-labelledby="tendering-title">
+            <div class="ep-card__header">
+              <h2 class="ep-card__title" id="tendering-title">Grupos de tendering</h2>
+              <button class="ep-card__collapse" type="button" aria-expanded="true" aria-controls="tendering-body" aria-label="Contraer sección">
+                <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 6 5.5 1 10 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ep-card__body" id="tendering-body">
+              <div class="ep-grid ep-grid--1">
+                <div class="ep-field">
+                  <label class="ep-field__label" for="grupos-linea">Grupos de la línea</label>
+                  <div class="ep-field__control">
+                    <select id="grupos-linea" name="gruposLinea">
+                      <option value="">Seleccionar</option>
+                      <option value="grupo-a">Grupo A</option>
+                      <option value="grupo-b">Grupo B</option>
+                      <option value="grupo-c">Grupo C</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Calificaciones -->
+          <section class="ep-card" aria-labelledby="calificaciones-title">
+            <div class="ep-card__header">
+              <h2 class="ep-card__title" id="calificaciones-title">Calificaciones</h2>
+              <button class="ep-card__collapse" type="button" aria-expanded="true" aria-controls="calificaciones-body" aria-label="Contraer sección">
+                <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 6 5.5 1 10 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="ep-card__body" id="calificaciones-body">
+              <div class="ep-rate-block">
+                <h3 class="ep-rate-block__title">Calificación del embarcador</h3>
+                <div class="ep-rate-block__line" aria-hidden="true"></div>
+                <div class="ep-rate-panels">
+                  <div class="ep-rate-panel">
+                    <h4 class="ep-rate-panel__title">Servicios</h4>
+                    <div class="ep-rate-row">
+                      <span class="ep-rate-row__label">Rechazo de viajes</span>
+                      <span class="ep-stars" aria-label="0 de 5 estrellas" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                      </span>
+                    </div>
+                    <div class="ep-rate-row">
+                      <span class="ep-rate-row__label">Puntualidad de carga</span>
+                      <span class="ep-stars" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                      </span>
+                    </div>
+                    <div class="ep-rate-row">
+                      <span class="ep-rate-row__label">Entrega de evidencias</span>
+                      <span class="ep-stars" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ep-rate-panel">
+                    <h4 class="ep-rate-panel__title">Seguridad</h4>
+                    <div class="ep-rate-row">
+                      <span class="ep-rate-row__label">Siniestros</span>
+                      <span class="ep-stars" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                      </span>
+                    </div>
+                    <div class="ep-rate-row">
+                      <span class="ep-rate-row__label">Chapa satelital</span>
+                      <span class="ep-stars" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ep-rate-block">
+                <h3 class="ep-rate-block__title">Calificación total</h3>
+                <div class="ep-rate-block__line" aria-hidden="true"></div>
+                <div class="ep-rate-total">
+                  <span class="ep-rate-total__label">Calificación del embarcador</span>
+                  <span class="ep-stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8L12 3.5z"/></svg>
+                  </span>
+                  <span class="ep-rate-total__value">0.0</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="ep-actions">
+            <button type="button" class="ep-btn ep-btn--outlined" id="btn-cancelar">Cancelar</button>
+            <button type="submit" class="ep-btn ep-btn--primary" id="btn-crear">Crear</button>
+          </div>
+
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="tep-eventos.js"></script>
+</body>
+</html>
